@@ -200,6 +200,7 @@
     const cols = ['#80DF00', '#FF7A00', '#FFB400', '#FFFFFF', '#8FC2FF', '#0B1E3A'];
     const P = [...Array(130)].map(() => ({ x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .38, vx: (Math.random() - .5) * 15, vy: -6 - Math.random() * 12, s: 7 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)] }));
     let n = 0;
+    setTimeout(() => { if (mine === party) { party++; x.clearRect(0, 0, innerWidth, innerHeight); } }, 3200); // never leave flecks behind if the tab was in the background
     (function frame() {
       x.clearRect(0, 0, innerWidth, innerHeight);
       P.forEach(p => { p.vy += .34; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.globalAlpha = Math.max(0, 1 - n / 150); x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .62); x.restore(); });
@@ -236,8 +237,8 @@
   }
   function syncNote() {
     const el = $('#sync'); if (!el) return;
-    if (!C.sheetUrl) { el.hidden = true; return; }
     el.hidden = false;
+    if (!C.sheetUrl) { el.className = 'sync wait'; el.innerHTML = `${I.cloud}<span>Practice copy: not connected to the HR sheet, so this result was not sent.</span>`; return; }
     el.className = 'sync ' + (S.pending ? 'wait' : 'sent');
     el.innerHTML = S.pending ? `${I.cloud}<span>Not sent to HR yet. Open this page again when you have internet.</span>` : `${I.check}<span>Your result has been sent to HR.</span>`;
   }
@@ -248,6 +249,9 @@
     const done = S.levels[l.n] && S.levels[l.n].done;
     return done ? `<button type="button" class="plate won c-${l.color}" data-a="motto" data-n="${l.n}" aria-label="Level ${l.n} motto: ${esc(l.motto)}">${I.check}</button>` : `<div class="plate" aria-label="Level ${l.n} motto: not won yet">${l.n}</div>`;
   }).join('')}</div>${won() ? '<p class="small" id="motto-line" aria-live="polite" style="margin-top:12px">Tap a motto to read it.</p>' : ''}`;
+  const mottoBoard = () => `<ol class="mottos">${LV.map(l => (S.levels[l.n] && S.levels[l.n].done)
+    ? `<li class="motto c-${l.color}"><span class="mn">${l.n}</span><span class="mw">${esc(l.motto)}</span></li>`
+    : `<li class="motto blank"><span class="mn">${l.n}</span><span class="mw">Win level ${l.n} to paint this motto.</span></li>`).join('')}</ol>`;
   acts.motto = el => { const l = LV[el.dataset.n - 1]; $('#motto-line').innerHTML = `<b>Level ${l.n}:</b> ${esc(l.motto)}`; };
 
   function welcome() {
@@ -282,7 +286,7 @@
           <p class="err" id="err" role="alert" hidden></p>
           <div class="btn-row"><button class="btn" type="submit">Continue ${I.next}</button></div>
         </form>
-        <p class="small" style="margin-top:18px">Your results are shared with CPHI HR so they can plan training. Your progress is saved on this device.</p>
+        ${C.sheetUrl ? '<p class="small" style="margin-top:18px">Your results are shared with CPHI HR so they can plan training. Your progress is saved on this device.</p>' : `<p class="sync wait">${I.cloud}<span>Practice copy: this course is not connected to the HR sheet yet, so results are not being sent.</span></p>`}
       </section>`);
     $('#who').addEventListener('submit', e => {
       e.preventDefault();
@@ -344,8 +348,8 @@
     show('home', `
       <div class="hello"><h1>${pass ? 'Well done' : 'Hello'}, ${esc(firstName())}</h1>
         <p class="lead">${pass ? 'You have finished the quest.' : all ? 'All five mottos won. Time for the final quiz.' : next.n === 1 ? 'Start with level 1.' : `Next up: level ${next.n}.`} ${S.xp ? `You have ${S.xp} points.` : ''}</p></div>
-      <section class="panel"><h2>Your motto board</h2>${plates()}</section>
       <ul class="levels">${certRow}${rows}${quizRow}</ul>
+      <section class="panel"><h2>Your motto board</h2>${mottoBoard()}</section>
       <div class="foot-links"><button class="link pale" data-a="switch" type="button">Not ${esc(firstName())}? Switch person</button></div>`);
   }
   acts.switch = () => show('switch', `

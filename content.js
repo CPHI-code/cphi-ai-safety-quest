@@ -6,7 +6,7 @@ window.CONFIG = {
   org: 'Centre for Population Health Initiatives (CPHI) Nigeria',
   passMark: 7,        // out of 10 on the final quiz
   championMark: 9,    // 9 or 10 earns "AI Safety Champion"
-  sheetUrl: '',       // the Google Sheet web app address (ends in /exec)
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbykjRaSFlQix9d1onuy7qDigdRYe35ZJuwuYOKbEMvXtUE4q3AXuNAHBdn20gQWh7cZ/exec',       // the Google Sheet web app address (ends in /exec)
   departments: ['HR & Admin', 'Clinic', 'Lab', 'Programs', 'IT', 'Finance & Procurement', 'Other'],
   states: ['Lagos', 'Rivers']
 };
@@ -128,14 +128,15 @@ window.LEVELS = [
     motto: 'My login is mine alone.',
     lessons: [
       { h: 'Your account and your files',
-        say: 'Use CPHI-approved work tools and your work email for work tasks. Use a long passphrase and turn on 2-step verification. Never share your login. Log out on shared computers. Do not upload files from IRIS EMR, client registers or HR folders. Do not connect AI to Google Drive or email unless IT has approved it.',
+        say: 'Use CPHI-approved work tools and your work email for work tasks. Use a long passphrase and turn on 2-step verification. Never share your login. Log out on shared computers. Do not upload files from IRIS EMR, client registers or HR folders. Do not connect AI to Google Drive or email unless IT has approved it. Not sure which tools are approved? Ask the IT team before you use one.',
         html: `<ul class="points">
             <li>Use <b>CPHI-approved work tools</b> and your work email for work tasks.</li>
             <li>Use a <b>long passphrase</b> and turn on <b>2-step verification</b>.</li>
             <li><b>Never share</b> your login. <b>Log out</b> on shared computers.</li>
             <li>Do not upload files from <b>IRIS EMR</b>, client registers or HR folders.</li>
             <li>Do not connect AI to Google Drive or email <b>unless IT has approved it</b>.</li>
-          </ul>` },
+          </ul>
+          <p class="note">Not sure which tools are approved? <b>Ask the IT team</b> before you use one.</p>` },
       { h: 'Watch for tricks',
         say: 'Watch for fake AI websites and apps that copy famous names. Messages asking you to log in again through a link. Free browser add-ons that read your screen. When in doubt, do not click. Ask the IT team.',
         html: `<ul class="points">
