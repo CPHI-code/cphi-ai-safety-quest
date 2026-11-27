@@ -32,21 +32,18 @@ window.LEVELS = [
     motto: 'Check the colour before you type.',
     lessons: [
       { h: 'What is an AI helper?',
-        say: 'AI helpers like ChatGPT, Claude, Gemini and Copilot are like a very fast helper who has read millions of books. You type a question, and it types back an answer. It can sound sure and still be wrong. And what you type leaves your computer and goes to a company far away.',
         html: `<p>AI helpers like <b>ChatGPT, Claude, Gemini and Copilot</b> are like a very fast helper who has read millions of books. You type a question. It types back an answer.</p>
           <ul class="points">
             <li><b>It can sound sure and still be wrong.</b></li>
             <li><b>What you type leaves your computer.</b> It goes to a company far away. It is not a locked cabinet.</li>
           </ul>` },
       { h: 'Green, amber, red',
-        say: 'Green means go ahead: public facts, general questions, drafting a poster or plan with no names. Amber means slow down and ask: internal reports, budgets, donor proposals and numbers not yet published. Red means never: client names, phone numbers, HIV status, test results, anything from IRIS EMR, staff files, passwords and bank details.',
         html: `<div class="lights">
             <div class="light go"><span class="lamp"></span><div><h3>Green: go ahead</h3><p>Public facts. General questions. A poster, letter or plan with no names. Learning a new skill.</p></div></div>
             <div class="light ask"><span class="lamp"></span><div><h3>Amber: slow down and ask</h3><p>Internal reports, budgets, donor proposals, partner names, numbers not yet published. Remove details first and ask your supervisor.</p></div></div>
             <div class="light never"><span class="lamp"></span><div><h3>Red: never type or upload</h3><p>Client names, phone numbers, addresses, client IDs. HIV status and test results. Anything from IRIS EMR. Staff HR files, passwords, bank details.</p></div></div>
           </div>` },
       { h: 'Why so careful at CPHI?',
-        say: 'Many of the people we serve face stigma. One leaked name or test result can cost someone their job, home or safety. Protecting their data is part of caring for them. Nigeria’s Data Protection Act 2023 also says we must protect personal data.',
         html: `<p>Many of the people we serve face stigma. <b>One leaked name or test result can cost someone their job, home or safety.</b></p>
           <p>Protecting their data is part of caring for them.</p>
           <p class="note">Nigeria’s <b>Data Protection Act 2023</b> also says organisations must protect personal data.</p>` }
@@ -69,14 +66,12 @@ window.LEVELS = [
     motto: 'Hide the person. Keep the question.',
     lessons: [
       { h: 'Before and after',
-        say: 'Not safe: Write a reminder to Mrs Ada Okafor, phone number included, who is HIV positive and missed her refill at Yaba. Safe: Write a short, kind reminder for a client who missed a medicine pick-up. Then you add the personal details back yourself, outside the AI tool.',
         html: `<div class="pair">
             <div class="say bad"><h3>Not safe</h3><p>“Write a reminder to Mrs Ada Okafor, 0803 000 0000, who is HIV positive and missed her refill at Yaba CHC.”</p></div>
             <div class="say good"><h3>Safe</h3><p>“Write a short, kind reminder for a client who missed a medicine pick-up. Keep it private: do not mention the illness.”</p></div>
           </div>
           <p>Then add the personal details back yourself, <b>outside</b> the AI tool.</p>` },
       { h: 'Put on the mask in 4 steps',
-        say: 'One. Names: change them to a client, a staff member, a partner. Two. Numbers: remove phone, ID, account and file numbers. Three. Places: remove addresses or anything that points to one person. Four. Health details: remove status, results and diagnoses.',
         html: `<ol class="steps">
             <li><b>Names.</b> Change to “a client”, “a staff member”, “a partner”.</li>
             <li><b>Numbers.</b> Remove phone, ID, account and file numbers.</li>
@@ -102,11 +97,9 @@ window.LEVELS = [
     motto: 'AI drafts. I check.',
     lessons: [
       { h: 'AI can invent things',
-        say: 'AI tools sometimes write numbers, names, dates, studies or quotes that do not exist. They do not warn you. They sound just as confident when they are wrong. Treat every AI answer like a draft from a new intern: useful, but you must check it.',
         html: `<p>AI tools sometimes write numbers, names, dates, studies or quotes that <b>do not exist</b>. They do not warn you. They sound just as sure when they are wrong.</p>
           <p class="note">Treat every AI answer like a draft from a new intern: useful, but <b>you must check it</b>.</p>` },
       { h: 'Three checks',
-        say: 'One. Check facts: numbers, dates, names, laws and quotes. Compare them with the real source. Two. Check health advice: never send AI health or medicine advice to a client. A clinician must decide. Three. You own it: whatever you send, sign or submit is your work. Read every word before it goes out.',
         html: `<ol class="steps">
             <li><b>Check facts.</b> Numbers, dates, names, laws and quotes. Compare them with the real source.</li>
             <li><b>Check health advice.</b> Never send AI health or medicine advice to a client. A clinician must decide.</li>
@@ -128,7 +121,6 @@ window.LEVELS = [
     motto: 'My login is mine alone.',
     lessons: [
       { h: 'Your account and your files',
-        say: 'Use CPHI-approved work tools and your work email for work tasks. Use a long passphrase and turn on 2-step verification. Never share your login. Log out on shared computers. Do not upload files from IRIS EMR, client registers or HR folders. Do not connect AI to Google Drive or email unless IT has approved it. Not sure which tools are approved? Ask the IT team before you use one.',
         html: `<ul class="points">
             <li>Use <b>CPHI-approved work tools</b> and your work email for work tasks.</li>
             <li>Use a <b>long passphrase</b> and turn on <b>2-step verification</b>.</li>
@@ -138,7 +130,6 @@ window.LEVELS = [
           </ul>
           <p class="note">Not sure which tools are approved? <b>Ask the IT team</b> before you use one.</p>` },
       { h: 'Watch for tricks',
-        say: 'Watch for fake AI websites and apps that copy famous names. Messages asking you to log in again through a link. Free browser add-ons that read your screen. When in doubt, do not click. Ask the IT team.',
         html: `<ul class="points">
             <li>Fake AI websites and apps that copy famous names.</li>
             <li>Messages asking you to “log in again” through a link.</li>
@@ -162,7 +153,6 @@ window.LEVELS = [
     motto: 'People decide. I speak up early.',
     lessons: [
       { h: 'Open, fair, and people decide',
-        say: 'Be open: tell your supervisor when AI helped with important work. Be fair: AI can repeat unfair ideas about people. Remove words that stigmatise clients, genders or communities. People decide: AI never decides about a client’s care, a staff member’s job or a payment. A person does. And respect other people’s work: do not ask AI to copy it, and do not make pictures or voices of real people without consent.',
         html: `<ul class="points">
             <li><b>Be open.</b> Tell your supervisor when AI helped with important work.</li>
             <li><b>Be fair.</b> AI can repeat unfair ideas. Remove words that stigmatise clients, genders or communities.</li>
@@ -170,7 +160,6 @@ window.LEVELS = [
             <li><b>Respect others’ work.</b> Do not ask AI to copy it. Do not make pictures or voices of real people without consent.</li>
           </ul>` },
       { h: 'Oops! What if I made a mistake?',
-        say: 'One. Stop typing or uploading. Two. Tell the IT team and your supervisor the same day. Three. Write down what was shared, where and when. Telling early is brave. It helps us protect people. You will not be blamed for speaking up.',
         html: `<ol class="steps">
             <li><b>Stop.</b> Stop typing or uploading.</li>
             <li><b>Tell.</b> Tell the IT team and your supervisor the same day.</li>

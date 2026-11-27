@@ -21,7 +21,6 @@
     next: svg('<path d="M5 12h13M12.5 6l6 6-6 6"/>'),
     back: svg('<path d="M19 12H6M11.5 6l-6 6 6 6"/>'),
     lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
-    ear: svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/>'),
     down: svg('<path d="M12 4v11M6.5 10.5L12 16l5.5-5.5M5 20h14"/>'),
     print: svg('<path d="M7 9V4h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/>'),
     scroll: svg('<path d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-2 2-2-2-2 2-2-2-3 2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6"/>'),
@@ -96,25 +95,6 @@
   const play = n => { if (S.sound && SFX[n]) SFX[n](); };
   const buzz = p => { if (S.sound && navigator.vibrate && !calm()) { try { navigator.vibrate(p); } catch (e) { /* ignore */ } } };
 
-  let speaking = null;
-  function speak(text, btn) {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    if (speaking) { synth.cancel(); const same = speaking === btn; hush(); if (same) return; }
-    const u = new SpeechSynthesisUtterance(text);
-    const vs = synth.getVoices();
-    u.voice = vs.find(v => v.lang === 'en-NG') || vs.find(v => v.lang === 'en-GB') || vs.find(v => /^en/.test(v.lang)) || null;
-    u.lang = u.voice ? u.voice.lang : 'en-GB'; u.rate = .92;
-    u.onend = u.onerror = hush;
-    speaking = btn; btn.setAttribute('aria-pressed', 'true'); btn.lastChild.textContent = ' Stop';
-    synth.speak(u);
-  }
-  function hush() {
-    if (speaking && speaking.isConnected) { speaking.setAttribute('aria-pressed', 'false'); speaking.lastChild.textContent = ' Listen'; }
-    speaking = null;
-  }
-  const quiet = () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); hush(); };
-
   /* ---------- Motion: springs that carry no fixed curve ---------- */
   const canLinear = window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)');
   function spring(damping, response) {
@@ -141,12 +121,12 @@
     countEl.hidden = !S.staffId;
     countEl.textContent = `${won()} of 5 mottos`;
   }
-  soundBtn.addEventListener('click', () => { S.sound = !S.sound; if (!S.sound) quiet(); save(); play('right'); });
+  soundBtn.addEventListener('click', () => { S.sound = !S.sound; save(); play('right'); });
 
   /* ---------- Screen plumbing ---------- */
   let keyHandler = null;
   function show(cls, html) {
-    quiet(); closeSheet(true); keyHandler = null; party++;
+    closeSheet(true); keyHandler = null; party++;
     app.innerHTML = `<div class="screen ${cls}">${html}</div>`;
     window.scrollTo(0, 0);
     const h = $('h1, h2', app);
@@ -370,13 +350,11 @@
       <section class="panel c-${l.color}">
         <div class="lvl-head"><span class="n">${l.n}</span><b>${esc(l.title)}</b></div>
         <h2>${esc(s.h)}</h2>
-        ${window.speechSynthesis ? `<button class="link listen" data-a="listen" type="button" aria-pressed="false">${I.ear}<span> Listen</span></button>` : ''}
         ${s.html}
         <div class="btn-row">${cur.i ? `<button class="btn plain fit" data-a="prev" type="button" aria-label="Back">${I.back}</button>` : ''}<button class="btn" data-a="next" type="button">${last ? 'Play the game' : 'Next'} ${I.next}</button></div>
       </section>`);
     keyHandler = e => { if (e.key === 'ArrowRight') acts.next(); if (e.key === 'ArrowLeft' && cur.i) acts.prev(); };
   }
-  acts.listen = el => { const s = cur.lv.lessons[cur.i]; speak(s.h + '. ' + s.say, el); };
   acts.prev = () => { cur.i--; play('flip'); lesson(); };
   acts.next = () => {
     const l = cur.lv, k = l.n + '-' + cur.i;
